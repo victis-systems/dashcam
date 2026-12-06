@@ -1,10 +1,8 @@
-# Rolling Dashcam
+# Dash Cam Life
 
 A phone dashcam with a rolling video buffer. It records the road in short files, keeps only the last few minutes, and deletes older video as it goes. Press **Save clip**, or let a hard bump do it, and it keeps the time before and after as one video that stays until you delete it.
 
-Working name; the final name is still to be chosen.
-
-- Offline only: no internet permission, no account, no Google, no trackers.
+- Offline only, phone only: no internet or network permission, no account, no cloud backup or device-to-device copy, no Google, no trackers. Video leaves the phone only if you copy it to the gallery or share it yourself.
 - No microphone: the video has no sound.
 - Kotlin, Android framework only (no AndroidX, no libraries). Android 8 and newer.
 - Licence: Apache 2.0.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rolling Dashcam</string>
+    <string name="app_name">Dash Cam Life</string>
     <string name="saved_clips">Saved clips</string>
     <string name="settings">Settings</string>
     <string name="start">Start recording</string>

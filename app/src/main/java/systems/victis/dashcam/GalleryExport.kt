@@ -11,9 +11,9 @@ import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-/** Copies a saved clip into the phone's gallery (Movies/Rolling Dashcam), where other apps can see it. */
+/** Copies a saved clip into the phone's gallery (Movies/Dash Cam Life), where other apps can see it. */
 object GalleryExport {
-    const val FOLDER = "Rolling Dashcam"
+    const val FOLDER = "Dash Cam Life"
 
     /** Runs on a background thread. Returns the gallery addresses of the copies. */
     fun copy(context: Context, files: List<File>, baseName: String): List<Uri> {
