@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rolling Dashcam</string>
+    <string name="saved_clips">Saved clips</string>
+    <string name="settings">Settings</string>
+    <string name="start">Start recording</string>
+    <string name="stop">Stop recording</string>
+    <string name="save">Save clip</string>
+    <string name="not_recording">Not recording</string>
+    <string name="recording">Recording</string>
+    <string name="press_start">Press Start recording. The camera keeps the last few minutes and quietly throws away anything older.</string>
+    <string name="screen_off_ok">You can turn the screen off. Recording keeps going.</string>
+    <string name="channel_rec">Recording</string>
+    <string name="channel_saved">Saved clips</string>
+    <string name="need_camera">The dashcam needs the camera. Allow it in Settings, then press Start again.</string>
+    <string name="no_clips">No saved clips yet. Press Save clip while you drive, or a hard bump saves one for you.</string>
+    <string name="copy_gallery">Copy to phone gallery</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="delete_q">Delete this clip? It can\'t be brought back.</string>
+    <string name="cancel">Cancel</string>
+</resources>

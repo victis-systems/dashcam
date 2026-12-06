@@ -1,0 +1,18 @@
+Turn a spare phone into a dashcam. Rolling Dashcam records the road in short files and keeps only the last few minutes, deleting older video as it goes, so it never fills the phone. When something happens, press Save clip and it keeps the minute before and the half minute after. A hard bump saves a clip by itself.
+
+<b>What it does</b>
+<ul>
+<li>Rolling buffer: keeps the last 3, 5, 10, 20 or 30 minutes.</li>
+<li>Save clip keeps time from before you pressed it (30 s to the whole buffer) and after it (up to 1 min), joined into one video.</li>
+<li>Bump saving: the phone's motion sensor saves a clip on a hard knock. Three strengths, or off.</li>
+<li>Keeps recording with the screen off or another app open, with a notification that has Save and Stop buttons.</li>
+<li>1080p or 720p video. No sound is recorded.</li>
+<li>Saved clips stay until you delete them. Copy one to the phone's gallery or share it from the app.</li>
+<li>Always leaves free space on the phone, and stops cleanly if the phone fills up.</li>
+</ul>
+
+<b>Private by design</b>
+The app has no internet permission, so nothing it records can leave the phone. No account, no ads, no tracking, no Google services. Video is kept in the app's own storage, where other apps can't read it, until you copy a clip out.
+
+<b>WHAT MAKES IT DIFFERENT</b> (checked against F-Droid's library on 6 December 2026)
+It saves a clip by itself when it feels a hard bump, keeps a set window of time before and after each save, and has no internet permission at all. It is free and open source under the Apache 2.0 licence.
