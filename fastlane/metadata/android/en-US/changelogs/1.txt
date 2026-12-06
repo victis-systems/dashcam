@@ -1,0 +1,1 @@
+First version: rolling buffer, Save clip with time before and after, bump saving, recording with the screen off, saved clips you can play, copy to the gallery, share or delete.
