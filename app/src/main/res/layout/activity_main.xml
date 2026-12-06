@@ -41,44 +41,59 @@
             android:visibility="gone"/>
     </FrameLayout>
 
-    <ScrollView
+    <!-- Buttons first, so Stop is always on screen; the longer text scrolls under them. -->
+    <LinearLayout
         android:layout_width="300dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="12dp">
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/status"
+            style="@style/Heading"
+            android:text="@string/not_recording"/>
+
+        <Button
+            android:id="@+id/save"
+            style="@style/SaveButton"
+            android:text="@string/save"/>
+
+        <Button
+            android:id="@+id/start_stop"
+            style="@style/BigButton"
+            android:text="@string/start"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/status"
-                style="@style/Heading"
-                android:text="@string/not_recording"/>
-
-            <TextView
-                android:id="@+id/detail"
-                style="@style/Body"/>
-
-            <Button
-                android:id="@+id/save"
-                style="@style/SaveButton"
-                android:text="@string/save"/>
-
-            <Button
-                android:id="@+id/start_stop"
-                style="@style/BigButton"
-                android:text="@string/start"/>
+            android:orientation="horizontal">
 
             <Button
                 android:id="@+id/clips"
                 style="@style/QuietButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:textSize="18sp"
                 android:text="@string/saved_clips"/>
 
             <Button
                 android:id="@+id/settings"
                 style="@style/QuietButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textSize="18sp"
                 android:text="@string/settings"/>
         </LinearLayout>
-    </ScrollView>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/detail"
+                style="@style/Body"/>
+        </ScrollView>
+    </LinearLayout>
 </LinearLayout>
