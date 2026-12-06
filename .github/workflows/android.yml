@@ -38,7 +38,7 @@ jobs:
         run: |
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT2" dump permissions app/build/outputs/apk/release/app-release-unsigned.apk | tee permissions.txt
-          BAD=$(grep -o -E "android.permission.(INTERNET|RECORD_AUDIO|ACCESS_[A-Z_]*LOCATION)" permissions.txt | sort -u || true)
+          BAD=$(grep -o -E "android.permission.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_NETWORK_STATE|CHANGE_WIFI_STATE|NEARBY_WIFI_DEVICES|BLUETOOTH[A-Z_]*|RECORD_AUDIO|ACCESS_[A-Z_]*LOCATION)" permissions.txt | sort -u || true)
           if [ -n "$BAD" ]; then echo "::error::Permissions the dashcam must not have: $BAD"; exit 1; fi
           ls -l app/build/outputs/apk/release/ app/build/outputs/apk/debug/
 

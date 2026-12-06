@@ -1,4 +1,4 @@
-Turn a spare phone into a dashcam. Rolling Dashcam records the road in short files and keeps only the last few minutes, deleting older video as it goes, so it never fills the phone. When something happens, press Save clip and it keeps the minute before and the half minute after. A hard bump saves a clip by itself.
+Turn a spare phone into a dashcam. Dash Cam Life records the road in short files and keeps only the last few minutes, deleting older video as it goes, so it never fills the phone. When something happens, press Save clip and it keeps the minute before and the half minute after. A hard bump saves a clip by itself.
 
 <b>What it does</b>
 <ul>

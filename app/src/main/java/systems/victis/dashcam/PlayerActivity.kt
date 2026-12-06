@@ -84,7 +84,7 @@ class PlayerActivity : Activity() {
         if (thenShare && shared.isNotEmpty()) { share(); return }
         note.text = "Copying…"
         io.execute {
-            val uris = GalleryExport.copy(this, files, "Dashcam_" + clip.dir.name)
+            val uris = GalleryExport.copy(this, files, "DashCamLife_" + clip.dir.name)
             runOnUiThread {
                 if (uris.isEmpty()) { note.text = "Couldn't copy it. Is the phone full?"; return@runOnUiThread }
                 shared = uris

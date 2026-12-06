@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Emulator check for Rolling Dashcam. Needs a running emulator with a camera (-camera-back emulated)
+# Emulator check for Dash Cam Life. Needs a running emulator with a camera (-camera-back emulated)
 # and a debug APK. The debug build lets the check use 3-second files, so the whole run takes minutes.
 #
 #   ./scripts/emulator-test.sh [path/to/app-debug.apk] [output folder]
@@ -151,7 +151,7 @@ shot 06-player
 # 13. Copy to the phone's gallery
 tap_text "Copy to phone gallery" || fail "13 Copy button not found"
 sleep 4
-G=$(sh content query --uri content://media/external/video/media --projection _display_name 2>/dev/null | grep -c 'Dashcam_')
+G=$(sh content query --uri content://media/external/video/media --projection _display_name 2>/dev/null | grep -c 'DashCamLife_')
 if [ "$G" -ge 1 ]; then pass "13 copies the clip to the gallery"; else fail "13 gallery copy"; seen "$(ui 1)"; fi
 
 # 14. Delete asks first, then deletes
