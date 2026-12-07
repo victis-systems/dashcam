@@ -41,3 +41,5 @@ The app always leaves 400 MB free on the phone and stops recording cleanly if it
 The emulator check needs an emulator with a camera (`-camera-back emulated`). It runs silent, uses 3-second files so it finishes in minutes, and checks recording, rolling, saving, bump saving, screen-off and background recording, stopping, the clips screen, the gallery copy, delete and settings. `scripts/mp4check.py` checks that every file it pulls is a finished, playable MP4.
 
 GitHub Actions runs the build and the emulator check on pull requests to `main` and by hand.
+
+Note: possible F-Droid upload.
