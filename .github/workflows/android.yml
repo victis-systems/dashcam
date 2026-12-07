@@ -1,5 +1,5 @@
-# Builds the debug and release APKs, runs the logic tests, checks the app asks for no internet or
-# microphone, then runs the emulator check (scripts/emulator-test.sh) silent: no audio, no window,
+# Builds the debug and release APKs, runs the logic tests, checks the app asks for no microphone
+# (internet only for Report a bug), then runs the emulator check (scripts/emulator-test.sh) silent: no audio, no window,
 # volumes at 0. The emulator's fake camera stands in for a real one. Nothing here signs, uploads to a
 # store or uses any secret.
 name: Android build and emulator check
@@ -34,11 +34,12 @@ jobs:
       - name: Build and test
         run: ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest
 
-      - name: No internet, no microphone, no location
+      - name: Internet only for Report a bug; no microphone, no location
         run: |
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT2" dump permissions app/build/outputs/apk/release/app-release-unsigned.apk | tee permissions.txt
-          BAD=$(grep -o -E "android.permission.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_NETWORK_STATE|CHANGE_WIFI_STATE|NEARBY_WIFI_DEVICES|BLUETOOTH[A-Z_]*|RECORD_AUDIO|ACCESS_[A-Z_]*LOCATION)" permissions.txt | sort -u || true)
+          # INTERNET and ACCESS_NETWORK_STATE are allowed for Report a bug only. Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report".
+          BAD=$(grep -o -E "android.permission.(ACCESS_WIFI_STATE|CHANGE_NETWORK_STATE|CHANGE_WIFI_STATE|NEARBY_WIFI_DEVICES|BLUETOOTH[A-Z_]*|RECORD_AUDIO|ACCESS_[A-Z_]*LOCATION)" permissions.txt | sort -u || true)
           if [ -n "$BAD" ]; then echo "::error::Permissions the dashcam must not have: $BAD"; exit 1; fi
           ls -l app/build/outputs/apk/release/ app/build/outputs/apk/debug/
 

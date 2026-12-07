@@ -40,6 +40,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        systems.victis.reportbug.BugReport.configure(this, "dashcam", "Dash Cam Life")
         settings = Settings(this)
         preview = findViewById(R.id.preview)
         hint = findViewById(R.id.preview_hint)

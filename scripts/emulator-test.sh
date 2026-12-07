@@ -54,9 +54,10 @@ adb logcat -c
 # 1. Install
 if adb install -r -g "$APK" >/dev/null; then pass "1 installs"; else fail "1 installs"; echo "Can't go on without the app."; exit 1; fi
 
-# 2. Only the permissions we expect: no internet, no microphone, no location
+# 2. Only the permissions we expect: no microphone, no location. Internet and network state are optional and only
+# for Report a bug. Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report".
 PERMS=$(sh dumpsys package $PKG | sed -n '/requested permissions:/,/install permissions:/p')
-EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x -E 'android.permission.(CAMERA|FOREGROUND_SERVICE|FOREGROUND_SERVICE_CAMERA|POST_NOTIFICATIONS|WAKE_LOCK|WRITE_EXTERNAL_STORAGE)' || true)
+EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x -E 'android.permission.(CAMERA|FOREGROUND_SERVICE|FOREGROUND_SERVICE_CAMERA|POST_NOTIFICATIONS|WAKE_LOCK|WRITE_EXTERNAL_STORAGE|INTERNET|ACCESS_NETWORK_STATE)' || true)
 if [ -z "$EXTRA" ]; then pass "2 asks only for camera, notification and background recording"; else fail "2 unexpected permissions: $EXTRA"; fi
 
 # 3. First start: not recording, Start button shown

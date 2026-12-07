@@ -11,7 +11,11 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <!-- Android 8 and 9 only: copying a saved clip to the phone's gallery. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
-    <!-- No internet permission: nothing ever leaves the phone. -->
+    <!-- Optional: used only to send a bug report the person writes (Report a bug in Settings). Nothing else goes online,
+         and no video ever leaves the phone. Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report". -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Report a bug: lets Android send a waiting report once there is a connection. Nothing else goes online. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
     <uses-feature android:name="android.hardware.camera.any" android:required="true"/>
     <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false"/>
@@ -38,6 +42,10 @@
         <activity android:name=".PlayerActivity" android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
         <activity android:name=".SettingsActivity" android:exported="false" android:label="@string/settings"/>
+        <!-- Report a bug (systems.victis.reportbug.BugReport): sends only what the screen shows, only on Send. -->
+        <activity android:name="systems.victis.reportbug.ReportBugActivity" android:exported="false" android:label="Report a bug" />
+        <service android:name="systems.victis.reportbug.ReportBugJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
 
         <service
             android:name=".DashcamService"

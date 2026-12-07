@@ -12,7 +12,10 @@ Turn a spare phone into a dashcam. Dash Cam Life records the road in short files
 </ul>
 
 <b>Private by design</b>
-The app has no internet permission, so nothing it records can leave the phone. No account, no ads, no tracking, no Google services. Video is kept in the app's own storage, where other apps can't read it, until you copy a clip out.
+Nothing it records ever leaves the phone. The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. No account, no ads, no tracking, no Google services. Video is kept in the app's own storage, where other apps can't read it, until you copy a clip out.
+
+<b>NON-FREE NETWORK SERVICES</b>
+Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. The bug intake's code is private.
 
 <b>WHAT MAKES IT DIFFERENT</b> (checked against F-Droid's library on 6 December 2026)
-It saves a clip by itself when it feels a hard bump, keeps a set window of time before and after each save, and has no internet permission at all. It is free and open source under the Apache 2.0 licence.
+It saves a clip by itself when it feels a hard bump, keeps a set window of time before and after each save, and uses the internet only to send a bug report you write. It is free and open source under the Apache 2.0 licence.

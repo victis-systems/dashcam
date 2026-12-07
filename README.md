@@ -2,7 +2,7 @@
 
 A phone dashcam with a rolling video buffer. It records the road in short files, keeps only the last few minutes, and deletes older video as it goes. Press **Save clip**, or let a hard bump do it, and it keeps the time before and after as one video that stays until you delete it.
 
-- Offline only, phone only: no internet or network permission, no account, no cloud backup or device-to-device copy, no Google, no trackers. Video leaves the phone only if you copy it to the gallery or share it yourself.
+- Phone only. The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. No account, no cloud backup or device-to-device copy, no Google, no trackers. Video leaves the phone only if you copy it to the gallery or share it yourself.
 - No microphone: the video has no sound.
 - Kotlin, Android framework only (no AndroidX, no libraries). Android 8 and newer.
 - Licence: Apache 2.0.
@@ -30,6 +30,8 @@ The app always leaves 400 MB free on the phone and stops recording cleanly if it
 | `POST_NOTIFICATIONS` | that notification, with Save and Stop buttons |
 | `WAKE_LOCK` | keep the processor awake while recording |
 | `WRITE_EXTERNAL_STORAGE` (Android 8 and 9 only) | copy a clip to the gallery |
+| `INTERNET` (optional) | only to send a bug report you write |
+| `ACCESS_NETWORK_STATE` | lets a bug report written offline send once the phone is back online |
 
 ## Building and checking
 

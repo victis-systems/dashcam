@@ -38,7 +38,9 @@ class SettingsActivity : Activity() {
         row("Save by itself on a bump") { s.bump.label }.also { b ->
             b.setOnClickListener { s.bump = next(Bump.entries, s.bump); refresh() }
         }
-        body(col, "Video stays in the app's own storage on this phone. Nothing is ever sent anywhere: the app has no internet permission. Saved clips stay until you delete them. Uninstalling the app deletes everything, so copy clips you need to the phone's gallery first.")
+        body(col, "Video stays in the app's own storage on this phone and is never sent anywhere. The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Saved clips stay until you delete them. Uninstalling the app deletes everything, so copy clips you need to the phone's gallery first.")
+        body(col, "Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send.")
+        button(col, "Report a bug") { systems.victis.reportbug.BugReport.open(this) }
         refresh()
     }
 
